@@ -2,18 +2,25 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  padding: 16px;
   background-color: #f4f7f6;
 }
 
 .login-form {
- background: rgba(10, 88, 112, 0.755);
+  background: rgba(10, 88, 112, 0.755);
   padding: 2rem;
   border-radius: 8px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   width: 100%;
   max-width: 400px;
   text-align: center;
+}
+
+@media (max-width: 480px) {
+  .login-form {
+    padding: 1.5rem;
+  }
 }
 
 .login-form h2 {

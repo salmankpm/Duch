@@ -1,12 +1,8 @@
-/* MAIN CONTAINER */
-.add-category {
-  padding: 30px;
-}
-
 /* CARD STYLE */
 .add-category {
+  width: 100%;
   max-width: 500px;
-  margin: 40px auto;
+  margin: 32px auto;
   padding: 30px;
 
   background: #ffffff;
@@ -19,7 +15,7 @@
 .add-category h2 {
   text-align: center;
   margin-bottom: 25px;
-  color: #333;
+  color: #111827;
   font-weight: 600;
 }
 
@@ -32,6 +28,7 @@
 
 /* INPUT FIELD */
 .add-category input {
+  width: 100%;
   padding: 12px 15px;
   font-size: 14px;
 
@@ -50,6 +47,7 @@
 
 /* BUTTON */
 .add-category button {
+  width: 100%;
   padding: 12px;
   border: none;
   border-radius: 8px;
@@ -77,7 +75,7 @@
 /* RESPONSIVE */
 @media (max-width: 600px) {
   .add-category {
-    margin: 20px;
+    margin: 16px auto;
     padding: 20px;
   }
 }

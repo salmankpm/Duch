@@ -1,14 +1,15 @@
 .dashboard-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 20px;
-  
 }
 
 .dashboard-header h2 {
   font-weight: 600;
-}
-h2{
-  margin: 5%;
-    color: black;
+  font-size: clamp(18px, 2.5vw, 24px);
+  color: #111827;
+  margin: 0;
 }

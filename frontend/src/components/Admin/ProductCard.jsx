@@ -2,13 +2,11 @@ import "./ProductCard.css";
 
 function ProductCard({ product, onDelete, onEdit }) {
 
-    const baseUrl = "http://localhost:5174";
-console.log(product.image,"????????????????????")
     return (
         <div className="product-card">
 
             <img
-                src={`${baseUrl}/public/${product.image}`}
+                src={`/${product.image}`}
                 alt={product.name}
             />
 

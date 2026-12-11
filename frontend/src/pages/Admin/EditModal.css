@@ -1,11 +1,9 @@
 .modal {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.5);
-
+  inset: 0;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1100;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -13,18 +11,30 @@
 
 .modal-box {
   background: white;
+  color: #111827;
   padding: 25px;
   border-radius: 12px;
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-box h2 {
+  margin-bottom: 16px;
+  color: #111827;
+  font-size: 20px;
 }
 
 .modal-box input {
   width: 100%;
   margin-bottom: 10px;
   padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
 }
 
-.preview {
+.modal-box .preview {
   width: 100%;
   height: 180px;
   object-fit: cover;
@@ -35,10 +45,35 @@
 .modal-actions {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
 }
 
 .modal-actions button {
-  padding: 8px 15px;
+  flex: 1;
+  padding: 10px 15px;
   border: none;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: 500;
+}
+
+.modal-actions button:first-child {
+  background: #2563eb;
+  color: white;
+}
+
+.modal-actions button:last-child {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+@media (max-width: 480px) {
+  .modal-box {
+    padding: 18px;
+  }
+
+  .modal-box .preview {
+    height: 140px;
+  }
 }

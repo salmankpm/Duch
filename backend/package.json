@@ -6,9 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "nodemon app.js",
-    "start": "node app.js",
-    "build": "cd ../frontend && npm install && npm run build",
-    "postinstall": "cd ../frontend && npm install && npm run build"
+    "start": "node app.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

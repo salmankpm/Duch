@@ -23,7 +23,9 @@ function Dashboard() {
 
   return (
     <AdminLayout>
-      <h2>Displaying {products.length} Products</h2>
+      <div className="dashboard-header">
+        <h2>Displaying {products.length} Products</h2>
+      </div>
 
       <ProductList 
         products={products} 

@@ -19,11 +19,7 @@
       "dest": "/backend/app.js"
     },
     {
-      "src": "^/assets/(.*)$",
-      "dest": "/frontend/assets/$1"
-    },
-    {
-      "src": "^/([^.]+\\.[^.]+)$",
+      "src": "/(.*\\.[a-zA-Z0-9]+)$",
       "dest": "/frontend/$1"
     },
     {

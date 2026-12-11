@@ -20,7 +20,8 @@ function Login() {
     e.preventDefault();
 
     try {
-      const res = await axios.post("http://localhost:2000/api/login", form);
+      const baseUrl = import.meta.env.MODE === "development" ? "http://localhost:2000/api" : "/api";
+      const res = await axios.post(`${baseUrl}/login`, form);
 
       if (res.data.status) {
         localStorage.setItem("user", JSON.stringify(res.data.user));

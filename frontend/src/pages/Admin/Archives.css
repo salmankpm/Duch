@@ -1,20 +1,26 @@
 .archive-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 20px;
 }
 
 .archive-header h2 {
-  font-size: 22px;
+  font-size: clamp(18px, 2.5vw, 24px);
+  color: #111827;
+  margin: 0;
 }
 
 .archive-header p {
   color: #6b7280;
+  margin: 0;
 }
 
 .archive-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -22,10 +28,10 @@
   background: white;
   border-radius: 14px;
   padding: 15px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
   transition: 0.3s;
-  
- 
+  display: flex;
+  flex-direction: column;
 }
 
 .archive-card:hover {
@@ -34,18 +40,18 @@
 
 .archive-card img {
   width: 100%;
-  height: 390px;
+  height: 260px;
   object-fit: cover;
   border-radius: 10px;
 }
 
 .archive-card h3 {
   text-align: center;
-   color: #0c0b0b;
+  color: #0c0b0b;
   margin: 10px 0;
 }
 
-.price {
+.archive-card .price {
   text-align: center;
   color: #ef4444;
   font-weight: bold;
@@ -54,15 +60,19 @@
 .archive-actions {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
-  margin-top: 10px;
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .restore {
+  flex: 1;
+  min-width: 90px;
   background: #10b981;
   color: white;
   border: none;
-  padding: 6px 12px;
+  padding: 8px 12px;
   border-radius: 6px;
   cursor: pointer;
 }
@@ -71,15 +81,31 @@
   background: #059669;
 }
 
-.delete {
+.archive-actions .delete {
+  flex: 1;
+  min-width: 110px;
   background: #ef4444;
   color: white;
   border: none;
-  padding: 6px 12px;
+  padding: 8px 12px;
   border-radius: 6px;
   cursor: pointer;
 }
 
-.delete:hover {
+.archive-actions .delete:hover {
   background: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .archive-grid {
+    gap: 14px;
+  }
+
+  .archive-card {
+    padding: 12px;
+  }
+
+  .archive-card img {
+    height: 200px;
+  }
 }

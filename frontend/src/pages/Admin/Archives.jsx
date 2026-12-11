@@ -26,7 +26,6 @@ function Archives() {
     await API.delete(`/products/permanent/${id}`);
     setProducts(products.filter(p => p._id !== id));
   };
-  const baseUrl = "http://localhost:5174";
   return (
     <AdminLayout>
       <div className="archive-header">

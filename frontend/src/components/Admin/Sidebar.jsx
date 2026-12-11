@@ -1,27 +1,43 @@
 import { Link, useNavigate } from "react-router-dom";
 import "./Sidebar.css";
 
-function Sidebar() {
+function Sidebar({ isOpen = false, onClose }) {
   const navigate = useNavigate();
 
-  return (
-    <div className="sidebar">
-      <h1 className="logo">Duch</h1>
+  const handleAction = (path) => {
+    onClose?.();
+    navigate(path);
+  };
 
-      <div className="menu">
-        <Link to="/">Home</Link>
-        <Link to="/admin/dashboard">Dashboard</Link>
-        <Link to="/admin/users">Users</Link>
-        
-        <Link to="/admin/archives">Archives</Link>
+  return (
+    <aside className={`sidebar ${isOpen ? "open" : ""}`}>
+      <div className="sidebar-header">
+        <h1 className="logo">Duch</h1>
+        {onClose && (
+          <button
+            type="button"
+            className="sidebar-close"
+            onClick={onClose}
+            aria-label="Close sidebar"
+          >
+            ×
+          </button>
+        )}
       </div>
 
+      <nav className="menu">
+        <Link to="/" onClick={onClose}>Home</Link>
+        <Link to="/admin/dashboard" onClick={onClose}>Dashboard</Link>
+        <Link to="/admin/users" onClick={onClose}>Users</Link>
+        <Link to="/admin/archives" onClick={onClose}>Archives</Link>
+      </nav>
+
       <div className="actionss">
-        <button onClick={() => navigate("/admin/add-category")}>
+        <button type="button" onClick={() => handleAction("/admin/add-category")}>
           + ADD CATEGORY
         </button>
 
-        <button onClick={() => navigate("/admin/add-product")}>
+        <button type="button" onClick={() => handleAction("/admin/add-product")}>
           + Add Product
         </button>
       </div>
@@ -32,7 +48,7 @@ function Sidebar() {
         <p>Total Products: 12</p>
         <p>Revenue: ₹2450</p>
       </div>
-    </div>
+    </aside>
   );
 }
 
