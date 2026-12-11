@@ -76,6 +76,10 @@
   font-weight: 700;
 }
 
+.values span {
+  cursor: pointer;
+}
+
 .inactive {
   opacity: 0.45;
 }

@@ -1,8 +1,29 @@
-import React from 'react';
-import './Hero.css';
-import bgImage from '../../assets/bg.png';
+import React, { useState } from "react";
+import "./Hero.css";
+import bgImage from "../../assets/bg.png";
+import { useCart } from "../../context/cartContext";
+
+const SIZES = ["S", "M", "L", "XL"];
+const COLORS = ["MATTE", "SILVER"];
 
 const Hero = () => {
+  const [selectedSize, setSelectedSize] = useState("M");
+  const [selectedColor, setSelectedColor] = useState("SILVER");
+  const { addToCart, openCart } = useCart();
+
+  const handleHeroAddToCart = () => {
+    addToCart({
+      id: "hero-artic-01",
+      name: "COLLECTION ARTIC 01™",
+      price: 899,
+      image: bgImage,
+      category: "Series 01",
+      size: selectedSize,
+      color: selectedColor,
+    });
+    openCart();
+  };
+
   return (
     <section className="hero">
       <div className="hero-background">
@@ -19,26 +40,49 @@ const Hero = () => {
             <div className="option-group">
               <label>Size</label>
               <div className="values">
-                <span className="inactive">S</span>
-                <span className="active">M</span>
-                <span className="inactive">L</span>
-                <span className="inactive">XL</span>
+                {SIZES.map((size) => (
+                  <span
+                    key={size}
+                    className={
+                      selectedSize === size ? "active-underline" : "inactive"
+                    }
+                    onClick={() => setSelectedSize(size)}
+                  >
+                    {size}
+                  </span>
+                ))}
               </div>
             </div>
             <div className="option-group">
               <label>Colour</label>
               <div className="values">
-                <span className="inactive">MATTE</span>
-                <span className="active-underline">SILVER</span>
+                {COLORS.map((color) => (
+                  <span
+                    key={color}
+                    className={
+                      selectedColor === color ? "active-underline" : "inactive"
+                    }
+                    onClick={() => setSelectedColor(color)}
+                  >
+                    {color}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
 
           <div className="purchase-area">
-            <button className="add-btn">↗</button>
+            <button
+              type="button"
+              className="add-btn"
+              onClick={handleHeroAddToCart}
+              aria-label="Add featured product to cart"
+            >
+              ↗
+            </button>
             <div className="price-info">
               <span className="label">Add to Cart</span>
-              <span className="price">$899.99</span>
+              <span className="price">₹899</span>
             </div>
           </div>
         </div>

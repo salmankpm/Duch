@@ -8,11 +8,15 @@ import AddProduct from "./pages/Admin/AddProduct";
 import AdminLogin from "./pages/Admin/AdminLogin";
 import ProtectedRoute from "./components/ProtectedRoute"; // ✅ import
 import AddCategory from "./pages/Admin/AddCategory";
+import { CartProvider } from "./context/CartProvider";
+import CartDrawer from "./components/Cart/CartDrawer";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <CartProvider>
+      <BrowserRouter>
+        <CartDrawer />
+        <Routes>
 
         {/* USER ROUTES */}
         <Route path="/" element={<Home />} />
@@ -53,8 +57,9 @@ function App() {
           
           <Route path="/admin/add-category" element={<AddCategory />} />
 
-      </Routes>
-    </BrowserRouter>
+        </Routes>
+      </BrowserRouter>
+    </CartProvider>
   );
 }
 
